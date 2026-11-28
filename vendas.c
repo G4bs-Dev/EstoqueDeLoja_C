@@ -106,9 +106,10 @@ void RealizarVenda(ListaVenda *listaVendas, ListaCliente *listaClientes, ListaFu
         }
         current->next = novo;
     }
-
+    
+    //mostra ao usuario que 
     printf("\n====================================\n");
-    printf("   VENDA REALIZADA COM SUCESSO!     \n");
+    printf("|   VENDA REALIZADA COM SUCESSO!    |\n");
     printf("====================================\n");
     printf("ID da Venda: %d\n", id);
     printf("Cliente: %s (CPF: %s)\n", cliente->nome, cliente->cpf);
@@ -119,7 +120,7 @@ void RealizarVenda(ListaVenda *listaVendas, ListaCliente *listaClientes, ListaFu
 }
 
 void ListarVendas(ListaVenda *lista){
-    if(lista->start == NULL){
+    if(lista->start == NULL){ //testa pra ver se nao esta vazia
         printf("Sem vendas Registradas ainda!\n");
         return;
     }
@@ -128,7 +129,7 @@ void ListarVendas(ListaVenda *lista){
     
     NodeVenda *current = lista->start;
     
-    while(current != NULL){
+    while(current != NULL){ //print de todas as informações de cada venda
         printf("|   %d   |   %s   |   %s   |   %s   |   %d   |   R$ %.2f   |\n", current->dados.id, current->dados.nomeCliente, current->dados.nomeFuncionario, current->dados.nomeProduto, current->dados.quantidade, current->dados.valorTotal);
         current = current->next;
     }
@@ -142,10 +143,11 @@ void TotalFaturado(ListaVenda *lista){
         return;
     }
 
+    //logica de somar os valores de cada venda
     NodeVenda *current = lista->start;
 
     while(current != NULL){
-        totalFaturado = totalFaturado + current->dados.valorTotal;
+        totalFaturado = totalFaturado + current->dados.valorTotal; 
         current = current->next;
     }
 

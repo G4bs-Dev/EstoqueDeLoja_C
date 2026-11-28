@@ -7,6 +7,64 @@
 #include "produto.h"
 #include "vendas.h"
 
+void MenuClientes(ListaCliente *lista);
+void MenuFuncionarios(ListaFuncionario *lista);
+void MenuProdutos(ListaProduto *lista);
+void MenuVendas(ListaVenda *listaVendas, ListaCliente *listaClientes, ListaFuncionario *listaFuncionarios, ListaProduto *listaProdutos);
+
+
+int main(){
+    ListaCliente listaClientes;
+    ListaFuncionario listaFuncionarios;
+    ListaProduto listaProdutos;
+    ListaVenda listaVendas;
+
+    InicializarListaCliente(&listaClientes);
+    InicializarListaFuncionario(&listaFuncionarios);
+    InicializarListaProduto(&listaProdutos);
+    InicializarListaVenda(&listaVendas);
+
+    int resp = 0;
+
+    do{
+        printf("\n\n================================\n");
+        printf("|        MENU PRINCIPAL        |\n");
+        printf("================================\n\n");
+        printf("1. Menu de Clientes\n");
+        printf("2. Menu de Funcionarios\n");
+        printf("3. Menu de Produtos\n");
+        printf("4. Menu de Vendas\n");
+        printf("0. Sair do Sistema\n");
+        printf("Escolha uma opcao: ");
+
+        scanf("%d", &resp);
+        CleanBufferInput();
+
+        switch(resp){
+            case 1:
+                MenuClientes(&listaClientes);
+                break;
+            case 2:
+                MenuFuncionarios(&listaFuncionarios);
+                break;
+            case 3:
+                MenuProdutos(&listaProdutos);
+                break;
+            case 4:
+                MenuVendas(&listaVendas, &listaClientes, &listaFuncionarios, &listaProdutos);
+                break;
+            case 0:
+                printf("\nEncerrando o sistema...\n");
+                break;
+            default:
+                printf("Opcao invalida!\n");
+        }
+
+    }while(resp != 0);
+
+    return 0;
+}
+
 void MenuClientes(ListaCliente *lista){
     int op = 0;
 
@@ -165,56 +223,4 @@ void MenuVendas(ListaVenda *listaVendas, ListaCliente *listaClientes, ListaFunci
                 printf("Opcao invalida!\n");
         }
     }while(op != 0);
-}
-
-int main(){
-    ListaCliente listaClientes;
-    ListaFuncionario listaFuncionarios;
-    ListaProduto listaProdutos;
-    ListaVenda listaVendas;
-
-    InicializarListaCliente(&listaClientes);
-    InicializarListaFuncionario(&listaFuncionarios);
-    InicializarListaProduto(&listaProdutos);
-    InicializarListaVenda(&listaVendas);
-
-    int resp = 0;
-
-    do{
-        printf("\n\n================================\n");
-        printf("|        MENU PRINCIPAL        |\n");
-        printf("================================\n\n");
-        printf("1. Menu de Clientes\n");
-        printf("2. Menu de Funcionarios\n");
-        printf("3. Menu de Produtos\n");
-        printf("4. Menu de Vendas\n");
-        printf("0. Sair do Sistema\n");
-        printf("Escolha uma opcao: ");
-
-        scanf("%d", &resp);
-        CleanBufferInput();
-
-        switch(resp){
-            case 1:
-                MenuClientes(&listaClientes);
-                break;
-            case 2:
-                MenuFuncionarios(&listaFuncionarios);
-                break;
-            case 3:
-                MenuProdutos(&listaProdutos);
-                break;
-            case 4:
-                MenuVendas(&listaVendas, &listaClientes, &listaFuncionarios, &listaProdutos);
-                break;
-            case 0:
-                printf("\nEncerrando o sistema...\n");
-                break;
-            default:
-                printf("Opcao invalida!\n");
-        }
-
-    }while(resp != 0);
-
-    return 0;
 }
