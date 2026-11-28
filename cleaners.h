@@ -1,7 +1,4 @@
-#ifndef CLEANERS_H
-#define CLEANERS_H
+#pragma once
 
 void CleanLine(char *str);
 void CleanBufferInput(void);
-
-#endif
